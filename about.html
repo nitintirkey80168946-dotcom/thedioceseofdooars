@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Diocese Of Dooars</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* --- GLOBAL RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fff5f5;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: #8b0000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5%;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img { height: 45px; }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        nav ul li a:hover { color: #ffcccc; }
+
+        .social-icons { display: flex; gap: 15px; }
+        .social-icons a { color: white; font-size: 1.2rem; transition: 0.3s; }
+        .social-icons a:hover { color: #ffcccc; }
+
+        /* --- HERO HEADER --- */
+        .about-header {
+            background: #8b0000;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .about-header h1 { font-size: 2.8rem; margin-bottom: 10px; }
+
+        /* --- CONTENT SECTION --- */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .about-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .about-section h2 {
+            color: #8b0000;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #8b0000;
+            display: inline-block;
+        }
+
+        .vision-mission {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: #fffafa;
+            padding: 25px;
+            border-left: 5px solid #8b0000;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .card h3 { color: #8b0000; margin-bottom: 10px; }
+
+        /* --- LEADERSHIP SECTION --- */
+        .leader-card {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .leader-image {
+            width: 220px;
+            height: 220px; /* Fixed square ratio looks cleaner for profile pics */
+            object-fit: cover;
+            border-radius: 50%; /* Circle looks more modern for leaders */
+            border: 5px solid #8b0000;
+            flex-shrink: 0;
+        }
+
+        .leader-content { flex: 1; }
+
+        .leader-role {
+            color: #8b0000;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+        }
+
+        .leader-name {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin: 5px 0 10px;
+        }
+
+        .leader-message {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 15px;
+            border-left: 3px solid #eee;
+            padding-left: 15px;
+        }
+
+        /* --- GOOGLE FORM --- */
+        .form-container {
+            margin: 50px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        iframe {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f8f8f8;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .footer-socials a {
+            color: #8b0000;
+            font-size: 1.8rem;
+            transition: 0.3s;
+        }
+
+        .footer-socials a:hover { transform: scale(1.2); color: #333; }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 850px) {
+            nav { flex-direction: column; padding: 20px; text-align: center; }
+            nav ul { flex-wrap: wrap; justify-content: center; margin: 15px 0; gap: 10px; }
+            
+            .leader-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .leader-message {
+                border-left: none;
+                padding-left: 0;
+            }
+
+            .leader-image {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .about-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="images/CNI-Logo.webp" alt="CNI Logo">
+            <h3>Diocese Of Dooars</h3>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="fellowships.html">Fellowships</a></li>
+            <li><a href="pastoratecommunity.html">Pastorates</a></li>
+            <li><a href="new&events.html">News & Events</a></li>
+        </ul>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/profile.php?id=61554950850828" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/dioceseofdooarscni/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://youtube.com/@dioceseofdooars" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+    </nav>
+
+    <header class="about-header">
+        <h1>About Our Diocese</h1>
+        <p>Walking Together in Faith, Hope, and Love</p>
+    </header>
+
+    <div class="container">
+        
+        <section class="about-section">
+            <h2>Our History</h2>
+            <p>Established in 2023, the Diocese of Dooars is a relatively young yet spiritually rich member of the Church of North India (CNI). Our roots are deeply embedded in the tea garden communities and the diverse ethnic cultures of the North Bengal and Assam regions.</p>
+        </section>
+
+        <div class="vision-mission">
+            <div class="card">
+                <h3>Our Vision</h3>
+                <p>To be a Christ-centered community that promotes spiritual growth, social justice, and communal harmony across the Dooars and Assam region.</p>
+            </div>
+            <div class="card">
+                <h3>Our Mission</h3>
+                <p>To empower the marginalized through education, healthcare, and pastoral care while witnessing the Gospel through selfless service.</p>
+            </div>
+        </div>
+
+        <section class="about-section">
+            <h2>The Dooars Community</h2>
+            <p>Our Diocese covers a vast geographic area known for its breathtaking tea estates and wildlife sanctuaries. We take pride in our "United and Uniting" identity, bringing together people from various linguistic and cultural backgrounds.</p>
+        </section>
+
+        <h2 style="color: #8b0000; margin-bottom: 20px; text-align: center;">Our Leadership</h2>
+
+        <div class="leader-card">
+            <img src="images/bishop.jpeg" alt="The Most Rev. David Roy" class="leader-image">
+            <div class="leader-content">
+                <p class="leader-role">Our Bishop</p>
+                <h2 class="leader-name">The Most Rev. David Roy</h2>
+                <p class="leader-message">"Welcome to our Diocesan home. It is my hope that through this digital space, you find the grace and resources needed to strengthen your walk with Christ."</p>
+                <p><strong>Blessings from The Most Rev. David Roy</strong></p>
+            </div>
+        </div>
+
+        <div class="leader-card">
+            <img src="images/Srimanta paster.jpeg" alt="Rev. Srimanta Narjinary" class="leader-image">
+            <div class="leader-content">
+                <p class="leader-role">Our Vice President</p>
+                <h2 class="leader-name">Rev. Srimanta Narjinary</h2>
+                <p class="leader-message">"May our community be a beacon of hope and a testament to the love of the Gospel in our world today."</p>
+                <p><strong>Blessings from Rev. Srimanta Narjinary</strong></p>
+            </div>
+        </div>
+
+        <div class="leader-card">
+            <img src="images/laban paster.jpeg" alt="Rev. Laban Toppo" class="leader-image">
+            <div class="leader-content">
+                <p class="leader-role">Our Secretary</p>
+                <h2 class="leader-name">Rev. Laban Toppo</h2>
+                <p class="leader-message">"Connecting our community through service and faith. We invite you to be a part of our growing journey."</p>
+                <p><strong>Blessings from Rev. Laban Toppo</strong></p>
+            </div>
+        </div>
+
+        <div class="leader-card">
+            <img src="images/tresurer.JPG" alt="Mr. Sumitra Mushary" class="leader-image">
+            <div class="leader-content">
+                <p class="leader-role">Our Treasurer</p>
+                <h2 class="leader-name">Mr. Sumitra Mushary</h2>
+                <p class="leader-message">"Managing our resources with integrity to ensure the mission of the Church reaches every corner of the Dooars."</p>
+                <p><strong>Blessings from Mr. Sumitra Mushary</strong></p>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <h2 style="color: #8b0000; margin-bottom: 20px;">Contact Us</h2>
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScyoL59U7Bj62rTw1CZy1peyDot7zYCt4HilyQvTP50-IIOqw/viewform?embedded=true" height="800">Loading…</iframe>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-socials">
+            <a href="https://youtube.com/@dioceseofdooars" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61554950850828" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/dioceseofdooarscni/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>&copy; 2026 All Rights Reserved to Diocese of Dooars</p>
+        <p><strong>Church of North India</strong></p>
+    </footer>
+
+</body>
+</html>

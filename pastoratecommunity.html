@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Pastorates - Diocese Of Dooars</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* --- GLOBAL RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fff5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: #8b0000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5%;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo img { height: 45px; }
+
+        nav ul { list-style: none; display: flex; gap: 20px; }
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        nav ul li a:hover { color: #ffcccc; }
+
+        .social-icons { display: flex; gap: 15px; }
+        .social-icons a { color: white; font-size: 1.2rem; transition: 0.3s; }
+
+        /* --- HERO HEADER --- */
+        .header-banner {
+            background: #8b0000;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .header-banner h1 { font-size: 2.5rem; margin-bottom: 10px; }
+
+        /* --- SEARCH & CONTENT --- */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #pastorateSearch {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 2px solid #8b0000;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        /* --- TABLE STYLING --- */
+        .table-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: #8b0000;
+            color: white;
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background-color: #fffafa;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f1f1f1;
+            margin-top: 50px;
+        }
+
+        footer p { font-size: 0.9rem; color: #666; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 850px) {
+            nav { flex-direction: column; padding: 20px; }
+            nav ul { flex-wrap: wrap; justify-content: center; margin: 15px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="images/CNI-Logo.webp" alt="Logo">
+            <h3>Diocese Of Dooars</h3>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="fellowships.html">Fellowships</a></li>
+            <li><a href="pastoratecommunity.html">Pastorates</a></li>
+            <li><a href="new&events.html">News & Events</a></li>
+        </ul>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/profile.php?id=61554950850828" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/dioceseofdooarscni/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://youtube.com/@dioceseofdooars" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+    </nav>
+
+    <header class="header-banner">
+        <h1>Our Pastorates</h1>
+        <p>Serving the Faithful across the Dooars and Assam Region</p>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="pastorateSearch" onkeyup="searchTable()" placeholder="Search for a pastorate name...">
+        </div>
+
+        <div class="table-container">
+            <table id="pastorateTable">
+                <thead>
+                    <tr>
+                        <th style="width: 80px;">SL.</th>
+                        <th>Pastorate Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Janaligaon</td></tr>
+                    <tr><td>2</td><td>Amritpur</td></tr>
+                    <tr><td>3</td><td>Suribari</td></tr>
+                    <tr><td>4</td><td>Bajugaon</td></tr>
+                    <tr><td>5</td><td>Kokrajhar</td></tr>
+                    <tr><td>6</td><td>Gossaigaon</td></tr>
+                    <tr><td>7</td><td>Kusumbil</td></tr>
+                    <tr><td>8</td><td>Kumargram-I</td></tr>
+                    <tr><td>9</td><td>Kumargram-II</td></tr>
+                    <tr><td>10</td><td>Kumargram-III</td></tr>
+                    <tr><td>11</td><td>Mahakalguri</td></tr>
+                    <tr><td>12</td><td>Simlabari</td></tr>
+                    <tr><td>13</td><td>Saontalpur-I</td></tr>
+                    <tr><td>14</td><td>Saontalpur-II</td></tr>
+                    <tr><td>15</td><td>Saontalpur-III</td></tr>
+                    <tr><td>16</td><td>Saontalpur-IV</td></tr>
+                    <tr><td>17</td><td>Saontalpur-V</td></tr>
+                    <tr><td>18</td><td>Satali</td></tr>
+                    <tr><td>19</td><td>Salkumar</td></tr>
+                    <tr><td>20</td><td>Kalchini-A</td></tr>
+                    <tr><td>21</td><td>Kalchini-B</td></tr>
+                    <tr><td>22</td><td>Gairkata</td></tr>
+                    <tr><td>23</td><td>Baradighi-A</td></tr>
+                    <tr><td>24</td><td>Baradighi-B</td></tr>
+                    <tr><td>25</td><td>Siliguri</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 All Rights Reserved to Diocese of Dooars</p>
+        <p><strong>Church of North India</strong></p>
+    </footer>
+
+    <script>
+        function searchTable() {
+            var input, filter, table, tr, td, i, txtValue;
+            input = document.getElementById("pastorateSearch");
+            filter = input.value.toUpperCase();
+            table = document.getElementById("pastorateTable");
+            tr = table.getElementsByTagName("tr");
+
+            for (i = 1; i < tr.length; i++) {
+                td = tr[i].getElementsByTagName("td")[1];
+                if (td) {
+                    txtValue = td.textContent || td.innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
